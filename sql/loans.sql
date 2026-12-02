@@ -1,0 +1,5 @@
+CREATE TABLE loans (
+  id INTEGER PRIMARY KEY,
+  book_id INTEGER NOT NULL REFERENCES books(id),
+  reader_id INTEGER NOT NULL REFERENCES readers(id)
+);

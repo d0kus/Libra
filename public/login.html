@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход · Libra</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Разделы сайта">
+      <a href="/">Каталог книг</a>
+      <span id="session-status" class="session-status" role="status">Проверяем вход…</span>
+      <form id="session-logout" action="/logout" method="post" hidden>
+        <button type="submit">Выйти</button>
+      </form>
+    </nav>
+    <h1 id="login-title">Вход для библиотекаря</h1>
+    <p id="librarian-setup" hidden>
+      Чтобы создать пароль администратора, <a href="/login?next=%2Fadmin">войдите как библиотекарь</a>.
+    </p>
+    <form id="login-form">
+      <label for="login">Логин</label>
+      <input id="login" name="login" autocomplete="username" required>
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+      <button type="submit" disabled>Войти</button>
+    </form>
+    <p id="message" role="status"></p>
+  </main>
+  <script src="/session-status.js"></script>
+  <script src="/login.js"></script>
+</body>
+</html>

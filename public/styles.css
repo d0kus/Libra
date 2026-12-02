@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #232b25;
+  background: #f7f6f1;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+main {
+  width: min(680px, calc(100% - 32px));
+  margin: 56px auto;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+nav a {
+  color: #274c3b;
+}
+
+.session-status {
+  color: #315844;
+  font-size: 0.9rem;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font: 700 clamp(2rem, 6vw, 3rem)/1.1 Georgia, serif;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.search-row {
+  display: flex;
+  gap: 8px;
+}
+
+input,
+select,
+button {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid #89928a;
+  background: white;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+}
+
+select,
+#loan-form input[type='date'],
+#login-form input,
+#book-form input,
+#reader-edit-form input {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+button {
+  border: 0;
+  color: white;
+  background: #274c3b;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 2px solid #274c3b;
+  outline-offset: 3px;
+}
+
+.item-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 24px 0 0;
+  list-style: none;
+}
+
+.item-list li,
+.report-grid > div {
+  background: white;
+  border: 1px solid #dedfd6;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.report-grid:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.report-grid dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.loan-entry,
+.admin-book,
+.admin-reader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.admin-book h3,
+.admin-book p {
+  margin: 0 0 4px;
+}
+
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button-secondary {
+  border: 1px solid #89928a;
+  color: #274c3b;
+  background: white;
+}
+
+.archive-book[data-unavailable],
+.archive-reader[data-unavailable] {
+  cursor: not-allowed;
+}
+
+.loan-due-date {
+  margin: 0;
+}
+
+#books h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+#books p {
+  margin: 4px 0;
+}
+
+.availability {
+  color: #315844;
+  font-size: 0.9rem;
+}
+
+.availability.overdue {
+  color: #922c27;
+  font-weight: 600;
+}

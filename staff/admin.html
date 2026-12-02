@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка · Libra</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Разделы сайта">
+      <a href="/">Каталог книг</a>
+      <a href="/admin/readers">Читатели</a>
+      <span id="session-status" class="session-status" role="status" data-load-session>Проверяем вход…</span>
+      <form id="session-logout" action="/logout" method="post">
+        <button type="submit">Выйти</button>
+      </form>
+    </nav>
+    <h1>Управление книгами</h1>
+    <section aria-labelledby="book-form-title">
+      <h2 id="book-form-title">Добавить книгу</h2>
+      <form id="book-form">
+        <label for="book-title">Название</label>
+        <input id="book-title" name="title" maxlength="160" required>
+        <label for="book-author">Автор</label>
+        <input id="book-author" name="author" maxlength="120" required>
+        <div class="book-actions">
+          <button type="submit">Добавить</button>
+          <button id="cancel-edit" class="button-secondary" type="button" hidden>Отменить</button>
+        </div>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+    <section aria-labelledby="report-title">
+      <h2 id="report-title">Отчёт по книгам</h2>
+      <p id="report-message" role="status">Загрузка…</p>
+      <dl id="report" class="report-grid" hidden>
+        <div>
+          <dt>Всего книг</dt>
+          <dd data-count="total"></dd>
+        </div>
+        <div>
+          <dt>Доступно</dt>
+          <dd data-count="available"></dd>
+        </div>
+        <div>
+          <dt>Выдано</dt>
+          <dd data-count="issued"></dd>
+        </div>
+        <div>
+          <dt>Просрочено</dt>
+          <dd data-count="overdue"></dd>
+        </div>
+      </dl>
+    </section>
+    <section aria-labelledby="book-list-title">
+      <h2 id="book-list-title">Книги в каталоге</h2>
+      <p id="books-message" role="status">Загрузка…</p>
+      <p id="archive-message" role="status"></p>
+      <ul id="admin-books" class="item-list" role="list"></ul>
+      <template id="admin-book-template">
+        <li class="admin-book">
+          <div>
+            <h3></h3>
+            <p></p>
+            <span class="availability"></span>
+          </div>
+          <div class="book-actions">
+            <button class="button-secondary edit-book" type="button">Редактировать</button>
+            <button class="button-secondary archive-book" type="button">Убрать из каталога</button>
+          </div>
+        </li>
+      </template>
+    </section>
+  </main>
+  <script src="/session-status.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

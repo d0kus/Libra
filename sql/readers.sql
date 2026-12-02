@@ -1,0 +1,4 @@
+CREATE TABLE readers (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL
+);

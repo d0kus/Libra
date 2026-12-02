@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Выдача книг · Libra</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Разделы сайта">
+      <a href="/">Каталог книг</a>
+      <a href="/readers">Читатели</a>
+      <a href="/admin">Админка</a>
+      <span id="session-status" class="session-status" role="status" data-load-session>Проверяем вход…</span>
+      <form id="session-logout" action="/logout" method="post">
+        <button type="submit">Выйти</button>
+      </form>
+    </nav>
+    <h1>Выдача книг</h1>
+    <form id="loan-form">
+      <label for="book">Книга</label>
+      <select id="book" name="bookId" required></select>
+      <label for="reader">Читатель</label>
+      <select id="reader" name="readerId" required></select>
+      <label for="due-date">Срок возврата</label>
+      <input id="due-date" name="dueDate" type="date" required>
+      <button type="submit" disabled>Выдать</button>
+    </form>
+    <p id="message" role="status"></p>
+    <h2>Журнал выдач</h2>
+    <p id="loans-message" role="status">Загрузка…</p>
+    <ul id="loans" class="item-list" role="list"></ul>
+    <template id="loan-template">
+      <li class="loan-entry">
+        <div>
+          <div class="loan-description"></div>
+          <span class="availability"></span>
+          <p class="loan-due-date" hidden>Срок возврата — <time></time></p>
+        </div>
+        <button type="button">Вернуть</button>
+      </li>
+    </template>
+  </main>
+  <script src="/session-status.js"></script>
+  <script src="/loans.js"></script>
+</body>
+</html>

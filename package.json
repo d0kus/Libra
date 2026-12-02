@@ -1,0 +1,25 @@
+{
+  "name": "websitebika",
+  "version": "1.0.0",
+  "description": "Libra library catalog",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d0kus/Libra.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/d0kus/Libra/issues"
+  },
+  "homepage": "https://github.com/d0kus/Libra#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  }
+}

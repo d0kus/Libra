@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Управление читателями · Libra</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Разделы сайта">
+      <a href="/admin">Управление книгами</a>
+      <a href="/">Каталог книг</a>
+      <span id="session-status" class="session-status" role="status" data-load-session>Проверяем вход…</span>
+      <form id="session-logout" action="/logout" method="post">
+        <button type="submit">Выйти</button>
+      </form>
+    </nav>
+    <h1>Управление читателями</h1>
+    <form id="reader-edit-form" hidden>
+      <label for="reader-name">Имя читателя</label>
+      <input id="reader-name" name="name" maxlength="100" required>
+      <div class="book-actions">
+        <button type="submit">Сохранить</button>
+        <button id="cancel-edit" class="button-secondary" type="button">Отменить</button>
+      </div>
+    </form>
+    <p id="message" role="status"></p>
+    <p id="readers-message" role="status">Загрузка…</p>
+    <ul id="admin-readers" class="item-list" role="list"></ul>
+    <template id="reader-template">
+      <li class="admin-reader">
+        <div>
+          <div class="reader-name"></div>
+          <span class="availability" hidden>Есть книги на руках</span>
+        </div>
+        <div class="book-actions">
+          <button class="button-secondary edit-reader" type="button">Редактировать</button>
+          <button class="button-secondary archive-reader" type="button">Удалить</button>
+        </div>
+      </li>
+    </template>
+  </main>
+  <script src="/session-status.js"></script>
+  <script src="/admin-readers.js"></script>
+</body>
+</html>

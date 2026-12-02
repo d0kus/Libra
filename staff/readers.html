@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Читатели · Libra</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Разделы сайта">
+      <a href="/">Каталог книг</a>
+      <a href="/loans">Выдача</a>
+      <a href="/admin">Админка</a>
+      <span id="session-status" class="session-status" role="status" data-load-session>Проверяем вход…</span>
+      <form id="session-logout" action="/logout" method="post">
+        <button type="submit">Выйти</button>
+      </form>
+    </nav>
+    <h1>Читатели</h1>
+    <form id="reader-form">
+      <label for="reader-name">Имя читателя</label>
+      <div class="search-row">
+        <input id="reader-name" name="name" type="text" required maxlength="100">
+        <button type="submit" disabled>Добавить</button>
+      </div>
+    </form>
+    <p id="message" role="status"></p>
+    <ul id="readers" class="item-list" role="list"></ul>
+  </main>
+  <script src="/session-status.js"></script>
+  <script src="/readers.js"></script>
+</body>
+</html>
